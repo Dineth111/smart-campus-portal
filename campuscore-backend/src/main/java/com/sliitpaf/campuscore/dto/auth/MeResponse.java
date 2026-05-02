@@ -1,0 +1,53 @@
+package com.sliitpaf.campuscore.dto.auth;
+
+import java.util.Set;
+
+public class MeResponse {
+
+    private String userId;
+    private String email;
+    private String name;
+    private Set<String> roles;
+
+    public MeResponse() {
+    }
+
+    public MeResponse(String userId, String email, String name, Set<String> roles) {
+        this.userId = userId;
+        this.email = email;
+        this.name = name;
+        this.roles = roles;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Set<String> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<String> roles) {
+        this.roles = roles;
+    }
+}

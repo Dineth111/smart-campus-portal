@@ -1,0 +1,54 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 20MB
+  mongodb:
+    # MongoDB Atlas connection string (use env var; do NOT commit credentials)
+    uri: ${MONGODB_URI:mongodb://localhost:27017/campuscore}
+
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:campuscorelk@gmail.com}
+    password: ${SMTP_PASS:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS:true}
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:}
+            client-secret: ${GOOGLE_CLIENT_SECRET:}
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - email
+              - profile
+
+app:
+  ticket:
+    upload-dir: ${TICKET_UPLOAD_DIR:./data/ticket-uploads}
+    max-attachments: 3
+    max-attachment-mb: 5
+  frontend:
+    oauth2-redirect-uri: ${FRONTEND_OAUTH2_REDIRECT_URI:http://localhost:5173/oauth2/redirect}
+
+  notifications:
+    email:
+      enabled: ${NOTIFY_EMAIL_ENABLED:true}
+      # If empty, falls back to spring.mail.username
+      from: ${NOTIFY_EMAIL_FROM:${SMTP_FROM:CampusCore <campuscorelk@gmail.com>}}
+
+server:
+  port: 8081
+
+logging:
+  level:
+    root: INFO
+    "[org.springframework]": INFO
